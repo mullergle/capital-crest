@@ -46,7 +46,7 @@ app.use(express.json({ limit: "6mb" }));
 ===================================================== */
 
 app.get("/", (req, res) => {
-  res.json({ success: true, message: "Crest United Bank API is running" });
+  res.json({ success: true, message: "West Money Bank API is running" });
 });
 
 app.get("/api/health", (req, res) => {
@@ -414,7 +414,7 @@ app.post(["/admin/support/messages", "/api/admin/support/messages"], authenticat
 
       if (error) return res.status(500).json({ success: false, message: "Unable to send support reply", error: error.message });
 
-      try { await supabase.from("notifications").insert({ user_id: user_id, title: "New Support Message", message: "You have received a new message from Crest United Bank Support.", type: "system" }); } catch (error) { console.error(error); }
+      try { await supabase.from("notifications").insert({ user_id: user_id, title: "New Support Message", message: "You have received a new message from West Money Bank Support.", type: "system" }); } catch (error) { console.error(error); }
 
       return res.json({ success: true, message: data });
     } catch (error) {
@@ -519,7 +519,7 @@ app.post("/api/auth/register", async (req, res) => {
       try { await supabase.from("budgets").insert({ user_id: createdUserId, monthly_limit: 5000.00 }); } catch (error) { console.error(error); }
       try { await supabase.from("customer_consents").insert({ user_id: createdUserId, consent_type: "terms", version: "1.0" }); } catch (error) { console.error(error); }
       try { await supabase.from("customer_consents").insert({ user_id: createdUserId, consent_type: "privacy", version: "1.0" }); } catch (error) { console.error(error); }
-      try { await supabase.from("notifications").insert({ user_id: createdUserId, title: "Welcome to Crest United Bank", message: "Your Crest United Bank account has been created successfully.", type: "account" }); } catch (error) { console.error(error); }
+      try { await supabase.from("notifications").insert({ user_id: createdUserId, title: "Welcome to West Money Bank", message: "Your West Money Bank account has been created successfully.", type: "account" }); } catch (error) { console.error(error); }
 
       return res.status(201).json({ success: true, message: "Registration successful", user_id: createdUserId, account_number: accountNumber, user: { id: createdUserId, email: cleanEmail } });
     } catch (error) {
@@ -680,12 +680,12 @@ app.post("/api/savings/send-pin-otp", authenticate, async (req, res) => {
     if (SEND_TRANSFER_OTP_EMAIL) {
       try {
         await resend.emails.send({
-          from: "Crest United Bank <onboarding@resend.dev>",
+          from: "West Money Bank <onboarding@resend.dev>",
           to: req.user.email,
-          subject: "Crest United Bank — PIN Change Code",
+          subject: "West Money Bank — PIN Change Code",
           html: `
             <div style="font-family:Arial,sans-serif;line-height:1.6;">
-              <h2>Crest United Bank</h2>
+              <h2>West Money Bank</h2>
               <p>You requested to change your Savings PIN. Use the code below to confirm:</p>
               <div style="font-size:32px;font-weight:bold;letter-spacing:8px;margin:20px 0;">${code}</div>
               <p>This code expires in 10 minutes. If you did not request this, contact support immediately.</p>
@@ -1000,10 +1000,10 @@ app.post("/api/transfers", authenticate, async (req, res) => {
       if (SEND_TRANSFER_OTP_EMAIL) {
         try {
           await resend.emails.send({
-            from: "Crest United Bank <onboarding@resend.dev>",
+            from: "West Money Bank <onboarding@resend.dev>",
             to: req.user.email,
-            subject: "Crest United Bank Transfer Verification",
-            html: `<div style="font-family:Arial,sans-serif;line-height:1.6;"><h2>Crest United Bank</h2><p>Your transfer verification code is:</p><div style="font-size:32px;font-weight:bold;letter-spacing:8px;margin:20px 0;">${verificationCode}</div><p>This code expires in 10 minutes.</p><p>If you did not request this transfer, please contact Crest United Bank Support immediately.</p></div>`
+            subject: "West Money Bank Transfer Verification",
+            html: `<div style="font-family:Arial,sans-serif;line-height:1.6;"><h2>West Money Bank</h2><p>Your transfer verification code is:</p><div style="font-size:32px;font-weight:bold;letter-spacing:8px;margin:20px 0;">${verificationCode}</div><p>This code expires in 10 minutes.</p><p>If you did not request this transfer, please contact West Money Bank Support immediately.</p></div>`
           });
         } catch (emailError) { console.error("TRANSFER OTP EMAIL ERROR:", emailError); }
       }
@@ -1688,5 +1688,5 @@ app.use((error, req, res, next) => {
 
 app.listen(PORT, async () => {
   await ensurePhotoBucket();
-  console.log(`Crest United Bank API running on port ${PORT}`);
+  console.log(`West Money Bank API running on port ${PORT}`);
 });
